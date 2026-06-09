@@ -1,0 +1,6 @@
+.logo{
+    height: 2rem;
+}
+.button--kind-nav:hover{
+    color: var(--bs-danger-bg-subtle);
+}

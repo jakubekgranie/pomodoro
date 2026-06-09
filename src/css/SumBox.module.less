@@ -1,0 +1,33 @@
+.title {
+	color: var(--bs-danger-bg-subtle);
+}
+
+.heading {
+	font-family: "Playwrite GB J", cursive;
+	font-optical-sizing: auto;
+	font-weight: 500;
+	font-style: normal;
+}
+
+.container {
+	&--of {
+		&-title {
+			border-radius: 0 0 var(--bs-border-radius) 0;
+			width: fit-content;
+		}
+		&-children {
+			line-height: 28px;
+			& > p {
+				margin: 0;
+			}
+			& * mark {
+				background-color: color-mix(
+					in oklab,
+					rgb(var(--bs-danger-rgb)) 60%,
+					transparent 40%
+				);
+				border-radius: var(--bs-border-radius-sm);
+			}
+		}
+	}
+}
