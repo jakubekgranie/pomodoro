@@ -19,7 +19,7 @@ export default function StepCard(props: PropsWithChildren<IProps>): ReactElement
                     {SVGValue}
                 </g>
 			</svg>
-			<div className="d-flex flex-column gap-1">
+			<div className="d-flex flex-column gap-2">
 				<h2 className="fs-4 m-0 text-center">{title}</h2>
 				<p className="w-fit text-center m-0">
 					{children}

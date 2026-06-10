@@ -5,16 +5,18 @@ import SumBox from "./SumBox";
 import ContentDock from "./ContentDock";
 import StepCard from "./StepCard";
 
-import GetStartedCSS from "./css/GetStarted.module.css"
+import GetStartedCSS from "./css/GetStarted.module.css";
 import ArrowImage from "./assets/triple-arrow-vecteezy.webp";
 
-interface IArrowProps{
-    withinContainer?: boolean;
-    flipped?: boolean;
+import type IRoutedContent from "./IRoutedContent";
+
+interface IArrowProps {
+	withinContainer?: boolean;
+	flipped?: boolean;
 }
 const arrowSpaceClasses: string = "mx-auto col-1";
 function Arrow(props: IArrowProps): ReactElement {
-    const {withinContainer, flipped} = props;
+	const { withinContainer, flipped } = props;
 	return (
 		<img
 			className={`${flipped ? GetStartedCSS["arrow--flipped-true"] : ""} ${withinContainer ? "container-fluid px-0" : arrowSpaceClasses}`}
@@ -24,15 +26,16 @@ function Arrow(props: IArrowProps): ReactElement {
 	);
 }
 
-export default function GetStarted(): ReactElement {
+export default function GetStarted(props: IRoutedContent): ReactElement {
 	return (
-		<ContentDock>
+		<ContentDock
+			sectionId={1}
+			changeCurrentSection={props.changeCurrentSection}
+		>
 			<SumBox
 				title="Pomodoro 101"
-				classNames={{
-					general: "d-flex flex-column",
-					children: "row mx-0 flex-grow-1 align-items-center px-5",
-				}}
+				generalContainerClasses="d-flex flex-column"
+				childrenContainerClasses="row mx-0 flex-grow-1 align-items-center px-5"
 			>
 				<StepCard
 					title="1. Planning"
@@ -53,23 +56,27 @@ export default function GetStarted(): ReactElement {
 						</>
 					}
 				>
-					For the next <mark>25 minutes</mark> <span>(one Pomodoro)</span>, focus
-					solely on the next task. Pomodoros are indivisible.
+					For the next <mark>25 minutes</mark>{" "}
+					<span>(one Pomodoro)</span>, focus solely on the task at
+					hand. Pomodoros are indivisible.
 				</StepCard>
-				<div className={`d-flex flex-column row-gap-3 ${arrowSpaceClasses}`}>
-                    <Arrow withinContainer={true}/>
-                    <Arrow withinContainer={true} flipped={true}/>
-                </div>
+				<div
+					className={`d-flex flex-column row-gap-3 ${arrowSpaceClasses}`}
+				>
+					<Arrow withinContainer={true} />
+					<Arrow withinContainer={true} flipped={true} />
+				</div>
 				<StepCard
-					title="3. Rest"
+					title="3. Resting"
 					SVGValue={
 						<>
 							<path d="M7.333 4V5.333a4 4 0 1 0 3.997 4.149L11.333 9.333h1.333a5.333 5.333 0 0 1 -10.667 0c0 -2.891 2.387 -5.333 5.333 -5.333m6.667 -2.667V2.667L10.448 6.667H14V8h-5.333v-1.333L12.216 2.667H8.667V1.333z" />
 						</>
 					}
 				>
-					Before starting the cycle, establish <mark>your goals</mark>{" "}
-					for the session, and divide them for each Pomodoro.
+					Take a <mark>5-minute</mark> break and note a point. If you
+					have 4 points, clear them and spend 15-25 minutes instead.
+					Then, go to <mark>step 2</mark>.
 				</StepCard>
 			</SumBox>
 		</ContentDock>

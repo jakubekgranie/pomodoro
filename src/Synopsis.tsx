@@ -2,21 +2,20 @@ import type { ReactElement } from "react";
 
 import SumBox from "./SumBox";
 
-import SynopsisCSS from "./css/Synopsis.module.css";
 import ContentDock from "./ContentDock";
 
-export default function Synopsis(): ReactElement {
+import type IRoutedContent from "./IRoutedContent";
+import SectionHeading from "./SectionHeading";
+
+export default function Synopsis(props: IRoutedContent): ReactElement {
+    
 	return (
-		<ContentDock className="row align-items-center">
-			<span className="d-flex align-items-center column-gap-3 w-fit text-danger">
-				<h1 className={`m-0 p-0 w-fit ${SynopsisCSS.heading}`}>
-					The Pomodoro Technique
-				</h1>
-				<h1 className="m-0">|</h1>
-			</span>
+		<ContentDock sectionId={0} changeCurrentSection={props.changeCurrentSection} className="row align-items-center column-gap-2">
+            <SectionHeading>The Pomodoro Technique | </SectionHeading>
 			<SumBox
 				title="What is Pomodoro?"
-				classNames={{ general: "col-3", children: "flex-column px-4 gap-3" }}
+				generalContainerClasses="col-3"
+                childrenContainerClasses="flex-column px-4 gap-3"
 			>
 				<p>
 					The Pomodoro Technique is a time management method developed

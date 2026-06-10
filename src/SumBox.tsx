@@ -1,22 +1,19 @@
 import type { ReactElement } from "react";
 import SumBoxCSS from "./css/SumBox.module.less";
 
-interface IClassNames {
-	general?: string;
-	children?: string;
-}
 interface IProps {
 	title: string;
-	classNames?: IClassNames;
+	generalContainerClasses?: string;
+	childrenContainerClasses?: string;
 }
 export default function SumBox(
 	props: React.PropsWithChildren<IProps>,
 ): ReactElement<HTMLDivElement> {
-	const { classNames } = props;
+	const { children, generalContainerClasses, childrenContainerClasses } = props;
 
 	return (
 		<section
-			className={`border border-2 border-danger rounded-2 px-0 bg-dark-subtle ${typeof classNames?.general === "string" ? classNames.general : ""}`}
+			className={`border border-2 border-danger rounded-2 px-0 bg-dark-subtle ${generalContainerClasses ?? ""}`}
 		>
 			<div
 				className={`bg-danger px-3 py-2 me-5 ${SumBoxCSS["container--of-title"]}`}
@@ -28,9 +25,9 @@ export default function SumBox(
 				</h2>
 			</div>
 			<div
-				className={`pt-3 pb-4 d-flex ${typeof classNames?.children === "string" ? classNames.children : "px-4"} ${SumBoxCSS["container--of-children"]}`}
+				className={`pt-3 pb-4 d-flex ${childrenContainerClasses ?? "px-4"} ${SumBoxCSS["container--of-children"]}`}
 			>
-				{props.children}
+				{children}
 			</div>
 		</section>
 	);
