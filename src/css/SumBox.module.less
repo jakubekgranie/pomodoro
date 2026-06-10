@@ -1,12 +1,8 @@
+:root{
+    --nowrap: nowrap;
+}
 .title {
 	color: var(--bs-danger-bg-subtle);
-}
-
-.heading {
-	font-family: "Playwrite GB J", cursive;
-	font-optical-sizing: auto;
-	font-weight: 500;
-	font-style: normal;
 }
 
 .container {
@@ -20,6 +16,9 @@
 			& > p {
 				margin: 0;
 			}
+            & * span{
+                white-space: var(--nowrap);
+            }
 			& * mark {
 				background-color: color-mix(
 					in oklab,
@@ -27,6 +26,7 @@
 					transparent 40%
 				);
 				border-radius: var(--bs-border-radius-sm);
+                white-space: var(--nowrap);
 			}
 		}
 	}

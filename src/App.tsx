@@ -13,9 +13,7 @@ export default function App(): ReactElement<HTMLDivElement> {
 				className={`${AppCSS.root} d-flex flex-column container-fluid p-0 bg-dark`}
 			>
 				<Nav />
-				<main className="row d-flex align-items-center column-gap-3 flex-grow-1 py-4 px-5 d-flex justify-content-center">
-                    <NavRoutes/>
-				</main>
+                <NavRoutes/>
 			</div>
 		</BrowserRouter>
 	);

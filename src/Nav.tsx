@@ -15,8 +15,8 @@ export default function Nav(): ReactElement<HTMLDivElement> {
 				path: "/",
 			},
 			{
-				name: "Inception",
-				path: "/inception",
+				name: "Get Started",
+				path: "/get-started",
 			},
 			{
 				name: "Foreword",
@@ -30,9 +30,9 @@ export default function Nav(): ReactElement<HTMLDivElement> {
 			<div
 				className="border border-3 border-danger rounded-2 d-flex flex-row-reverse py-2 px-3 gap-2 align-items-center w-fit"
 			>
-				<h2 className="m-0 text-danger-emphasis fw-semibold fs-4">
+				<h3 className="m-0 text-danger-emphasis fw-semibold fs-4">
 					Pomodoro
-				</h2>
+				</h3>
 				<img src={logo} className={NavCSS.logo} />
 			</div>
 			<div
