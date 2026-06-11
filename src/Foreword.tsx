@@ -1,36 +1,37 @@
 import {
 	useState,
 	type ReactElement,
+	type ChangeEvent,
 	type Dispatch,
 	type SetStateAction,
-    type ChangeEvent,
 } from "react";
 
 import ContentDock from "./ContentDock";
 
-import type IRoutedContent from "./IRoutedContent";
+import type IRoutedContent from "./interfaces/IRoutedContent";
 import SectionHeading from "./SectionHeading";
 import SumBox from "./SumBox";
 
+import type { stateSet } from "./types/stateSet";
+
 import ForewordCSS from "./css/Foreword.module.less";
+import pomodoroClock from "./assets/Il_pomodoro.jpg";
 
 interface IInputProps<T> {
 	title: string;
 	type: string;
-	stateSet: [T, Dispatch<SetStateAction<T>>];
+	state: T;
+	changeState: Dispatch<SetStateAction<T>>;
 }
 
+const textStandard: string = `fw-bold ${ForewordCSS.text_descriptor}`;
 function Input<T extends string | number>(props: IInputProps<T>): ReactElement {
-	const {
-		title,
-		type,
-		stateSet: [state, changeState],
-	} = props;
+	const { title, type, state, changeState } = props;
 
 	return (
-		<div className="input-group">
+		<div className="input-group px-0">
 			<span
-				className={`input-group-text bg-danger fw-bold border-danger ${ForewordCSS.text_descriptor}`}
+				className={`input-group-text border-danger bg-danger ${textStandard}`}
 			>
 				{title}
 			</span>
@@ -51,23 +52,71 @@ function Input<T extends string | number>(props: IInputProps<T>): ReactElement {
 }
 
 export default function Foreword(props: IRoutedContent): ReactElement {
-	const name = useState(""),
-		surname = useState(""),
-		age = useState(18);
+	const [name, changeName]: stateSet<string> = useState(""),
+		[surname, changeSurname]: stateSet<string> = useState(""),
+		[age, changeAge]: stateSet<number> = useState(18),
+		[amount, changeAmount]: stateSet<number> = useState(1);
+
 	return (
 		<ContentDock
 			sectionId={2}
 			changeCurrentSection={props.changeCurrentSection}
-			className="align-items-center flex-column row-gap-5"
+			className="row align-items-center flex-column row-gap-5"
 		>
-			<SectionHeading>Get Your Pomodoro</SectionHeading>
-			<SumBox title="PomodoroShop®">
-				<form className="d-flex flex-column row-gap-2">
-					<Input title="Name" type="text" stateSet={name} />
-					<Input title="Surname" type="text" stateSet={surname} />
-					<Input title="Age" type="number" stateSet={age} />
-				</form>
-			</SumBox>
+			<div className="w-fit">
+				<SectionHeading>Get Your Pomodoro</SectionHeading>
+				<div className="container-fluid px-0 bg-danger rounded-pill pt-1 mt-1" />
+			</div>
+			<div className="container-fluid row d-flex column-gap-4 justify-content-center">
+				<SumBox
+					title="PomoClock® (PLN 20)"
+					generalContainerClasses="d-flex flex-column w-fit"
+					childrenContainerClasses="justify-content-center align-items-stretch px-4 flex-grow-1"
+				>
+					<img
+						className="rounded-2"
+						src={pomodoroClock}
+						alt="A Pomodoro clock."
+					/>
+				</SumBox>
+				<SumBox
+					title="PomodoroShop®"
+					generalContainerClasses="col-3"
+					childrenContainerClasses="px-4"
+				>
+					<form className="container-fluid d-flex flex-column row-gap-2 px-0">
+						<Input
+							title="Name"
+							type="text"
+							state={name}
+							changeState={changeName}
+						/>
+						<Input
+							title="Surname"
+							type="text"
+							state={surname}
+							changeState={changeSurname}
+						/>
+						<Input
+							title="Age"
+							type="number"
+							state={age}
+							changeState={changeAge}
+						/>
+						<Input
+							title="Amount"
+							type="number"
+							state={amount}
+							changeState={changeAmount}
+						/>
+						<input
+							readOnly={true}
+							value={`Buy ${amount} Pomodoro${amount !== 1 ? "s" : ""}`}
+							className={`mt-3 btn btn-danger ${textStandard}`}
+						/>
+					</form>
+				</SumBox>
+			</div>
 		</ContentDock>
 	);
 }

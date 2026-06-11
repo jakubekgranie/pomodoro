@@ -8,7 +8,7 @@ import StepCard from "./StepCard";
 import GetStartedCSS from "./css/GetStarted.module.css";
 import ArrowImage from "./assets/triple-arrow-vecteezy.webp";
 
-import type IRoutedContent from "./IRoutedContent";
+import type IRoutedContent from "./interfaces/IRoutedContent";
 
 interface IArrowProps {
 	withinContainer?: boolean;
@@ -35,7 +35,7 @@ export default function GetStarted(props: IRoutedContent): ReactElement {
 			<SumBox
 				title="Pomodoro 101"
 				generalContainerClasses="d-flex flex-column"
-				childrenContainerClasses="row mx-0 flex-grow-1 align-items-center px-5"
+				childrenContainerClasses="row flex-grow-1 mx-0 align-items-center py-4 px-5"
 			>
 				<StepCard
 					title="1. Planning"
