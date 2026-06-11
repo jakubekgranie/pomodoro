@@ -1,14 +1,14 @@
 import type { ReactElement } from "react";
 
-import SumBox from "./SumBox";
+import ContentDock from "../atoms/ContentDock";
+import StepCard from "../atoms/StepCard";
+import SumBox from "../atoms/SumBox";
 
-import ContentDock from "./ContentDock";
-import StepCard from "./StepCard";
+import type IRoutedContent from "../../interfaces/IRoutedContent";
 
-import GetStartedCSS from "./css/GetStarted.module.css";
-import ArrowImage from "./assets/triple-arrow-vecteezy.webp";
+import ArrowImage from "../../assets/triple-arrow-vecteezy.webp";
+import GetStartedCSS from "../../css/GetStarted.module.css";
 
-import type IRoutedContent from "./interfaces/IRoutedContent";
 
 interface IArrowProps {
 	withinContainer?: boolean;

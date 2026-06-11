@@ -1,21 +1,20 @@
 import {
-	useState,
-	type ReactElement,
-	type ChangeEvent,
-	type Dispatch,
-	type SetStateAction,
+    useState,
+    type ChangeEvent,
+    type Dispatch,
+    type ReactElement,
+    type SetStateAction,
 } from "react";
 
-import ContentDock from "./ContentDock";
+import ContentDock from "../atoms/ContentDock";
+import SectionHeading from "../atoms/SectionHeading";
+import SumBox from "../atoms/SumBox";
 
-import type IRoutedContent from "./interfaces/IRoutedContent";
-import SectionHeading from "./SectionHeading";
-import SumBox from "./SumBox";
+import type IRoutedContent from "../../interfaces/IRoutedContent";
+import type { stateSet } from "../../types/stateSet";
 
-import type { stateSet } from "./types/stateSet";
-
-import ForewordCSS from "./css/Foreword.module.less";
-import pomodoroClock from "./assets/Il_pomodoro.jpg";
+import pomodoroClock from "../../assets/Il_pomodoro.jpg";
+import ForewordCSS from "../../css/Foreword.module.less";
 
 interface IInputProps<T> {
 	title: string;

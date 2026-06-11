@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
-import SumBoxCSS from "./css/SumBox.module.less";
+
+import SumBoxCSS from "../../css/SumBox.module.less";
 
 interface IProps {
 	title: string;

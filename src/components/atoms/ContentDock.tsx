@@ -1,5 +1,6 @@
 import { useEffect, type PropsWithChildren, type ReactElement } from "react";
-import type IRoutedContent from "./interfaces/IRoutedContent";
+
+import type IRoutedContent from "../../interfaces/IRoutedContent";
 
 type IProps = IRoutedContent & {
 	sectionId: number;

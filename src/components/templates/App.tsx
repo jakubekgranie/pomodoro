@@ -1,12 +1,12 @@
 import { type ReactElement, useState } from "react";
 import { BrowserRouter } from "react-router-dom";
 
-import AppCSS from "./css/App.module.css";
+import Nav from "../molecules/Nav";
+import NavRoutes from "../molecules/NavRoutes";
 
-import Nav from "./Nav";
-import NavRoutes from "./NavRoutes";
+import type { stateSet } from "../../types/stateSet";
 
-import type { stateSet } from "./types/stateSet";
+import AppCSS from "../../css/App.module.css";
 
 export default function App(): ReactElement<HTMLDivElement> {
 	const [currentSection, changeCurrentSection]: stateSet<number> =

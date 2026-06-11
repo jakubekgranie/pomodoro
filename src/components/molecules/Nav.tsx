@@ -1,8 +1,8 @@
 import { type ReactElement } from "react";
-
-import logo from "../src/assets/tomato.png";
-import NavCSS from "../src/css/Nav.module.css";
 import { Link } from "react-router-dom";
+
+import logo from "../../assets/tomato.png";
+import NavCSS from "../../css/Nav.module.css";
 
 interface IRoute {
 	name: string;

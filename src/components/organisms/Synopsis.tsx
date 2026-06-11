@@ -1,11 +1,10 @@
 import type { ReactElement } from "react";
 
-import SumBox from "./SumBox";
+import ContentDock from "../atoms/ContentDock";
+import SectionHeading from "../atoms/SectionHeading";
+import SumBox from "../atoms/SumBox";
 
-import ContentDock from "./ContentDock";
-
-import type IRoutedContent from "./interfaces/IRoutedContent";
-import SectionHeading from "./SectionHeading";
+import type IRoutedContent from "../../interfaces/IRoutedContent";
 
 export default function Synopsis(props: IRoutedContent): ReactElement {
 	return (

@@ -1,9 +1,10 @@
-import { Routes, Route } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 
-import Synopsis from "./Synopsis";
-import GetStarted from "./GetStarted";
-import Foreword from "./Foreword";
-import type IRoutedContent from "./interfaces/IRoutedContent";
+import Foreword from "../organisms/Foreword";
+import GetStarted from "../organisms/GetStarted";
+import Synopsis from "../organisms/Synopsis";
+
+import type IRoutedContent from "../../interfaces/IRoutedContent";
 
 export default function NavRoutes(props: IRoutedContent) {
 	const { changeCurrentSection } = props;

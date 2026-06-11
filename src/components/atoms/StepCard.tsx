@@ -1,6 +1,6 @@
-import type { ReactElement, PropsWithChildren } from "react";
+import type { PropsWithChildren, ReactElement } from "react";
 
-import StepCardCSS from "./css/StepCard.module.css";
+import StepCardCSS from "../../css/StepCard.module.css";
 
 interface IProps {
 	SVGValue: ReactElement;
