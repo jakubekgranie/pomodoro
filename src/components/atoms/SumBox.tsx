@@ -27,7 +27,7 @@ export default function SumBox(
 				</h2>
 			</div>
 			<div
-				className={`d-flex py-4 ${childrenContainerClasses ?? ""} ${SumBoxCSS["container--of-children"]}`.trim()}
+				className={`d-flex ${childrenContainerClasses ?? ""} ${SumBoxCSS["container--of-children"]}`.trim()}
 			>
 				{children}
 			</div>

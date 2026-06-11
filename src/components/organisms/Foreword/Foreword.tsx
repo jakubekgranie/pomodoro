@@ -1,20 +1,20 @@
 import {
-    useState,
-    type ChangeEvent,
-    type Dispatch,
-    type ReactElement,
-    type SetStateAction,
+	useState,
+	type ChangeEvent,
+	type Dispatch,
+	type ReactElement,
+	type SetStateAction,
 } from "react";
 
-import ContentDock from "../atoms/ContentDock";
-import SectionHeading from "../atoms/SectionHeading";
-import SumBox from "../atoms/SumBox";
+import ContentDock from "../../atoms/ContentDock";
+import SectionHeading from "../../atoms/SectionHeading";
+import SumBox from "../../atoms/SumBox";
 
-import type IRoutedContent from "../../interfaces/IRoutedContent";
-import type { stateSet } from "../../types/stateSet";
+import type IRoutedContent from "../../../interfaces/IRoutedContent";
+import type { stateSet } from "../../../types/stateSet";
 
-import pomodoroClock from "../../assets/Il_pomodoro.jpg";
-import ForewordCSS from "../../css/Foreword.module.less";
+import pomodoroClock from "../../../assets/Il_pomodoro.jpg";
+import CSS from "./Foreword.module.less";
 
 interface IInputProps<T> {
 	title: string;
@@ -23,7 +23,7 @@ interface IInputProps<T> {
 	changeState: Dispatch<SetStateAction<T>>;
 }
 
-const textStandard: string = `fw-bold ${ForewordCSS.text_descriptor}`;
+const textStandard: string = `fw-bold ${CSS.text_descriptor}`;
 function Input<T extends string | number>(props: IInputProps<T>): ReactElement {
 	const { title, type, state, changeState } = props;
 
@@ -44,7 +44,7 @@ function Input<T extends string | number>(props: IInputProps<T>): ReactElement {
 							: e.currentTarget.value) as T,
 					)
 				}
-				className={`form-control border-danger bg-danger-subtle text-danger ${ForewordCSS.input}`}
+				className={`form-control border-danger bg-danger-subtle text-danger ${CSS.input}`}
 			/>
 		</div>
 	);
@@ -70,7 +70,7 @@ export default function Foreword(props: IRoutedContent): ReactElement {
 				<SumBox
 					title="PomoClock® (PLN 20)"
 					generalContainerClasses="d-flex flex-column w-fit"
-					childrenContainerClasses="justify-content-center align-items-stretch px-4 flex-grow-1"
+					childrenContainerClasses="justify-content-center align-items-stretch p-4 flex-grow-1"
 				>
 					<img
 						className="rounded-2"
@@ -81,7 +81,7 @@ export default function Foreword(props: IRoutedContent): ReactElement {
 				<SumBox
 					title="PomodoroShop®"
 					generalContainerClasses="col-3"
-					childrenContainerClasses="px-4"
+					childrenContainerClasses="p-4"
 				>
 					<form className="container-fluid d-flex flex-column row-gap-2 px-0">
 						<Input

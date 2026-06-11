@@ -19,7 +19,7 @@ export default function Synopsis(props: IRoutedContent): ReactElement {
 			<SumBox
 				title="What is Pomodoro?"
 				generalContainerClasses="col-3"
-				childrenContainerClasses="flex-column pt-3 pb-4 px-4 gap-3"
+				childrenContainerClasses="flex-column px-4 pt-3 py-4 gap-3"
 			>
 				<p>
 					The Pomodoro Technique is a time management method developed

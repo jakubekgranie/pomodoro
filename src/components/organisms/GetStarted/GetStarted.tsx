@@ -1,13 +1,13 @@
 import type { ReactElement } from "react";
 
-import ContentDock from "../atoms/ContentDock";
-import StepCard from "../atoms/StepCard";
-import SumBox from "../atoms/SumBox";
+import ContentDock from "../../atoms/ContentDock";
+import StepCard from "../../atoms/StepCard";
+import SumBox from "../../atoms/SumBox";
 
-import type IRoutedContent from "../../interfaces/IRoutedContent";
+import type IRoutedContent from "../../../interfaces/IRoutedContent";
 
-import ArrowImage from "../../assets/triple-arrow-vecteezy.webp";
-import GetStartedCSS from "../../css/GetStarted.module.css";
+import ArrowImage from "../../../assets/triple-arrow-vecteezy.webp";
+import CSS from "./GetStarted.module.css";
 
 
 interface IArrowProps {
@@ -19,7 +19,7 @@ function Arrow(props: IArrowProps): ReactElement {
 	const { withinContainer, flipped } = props;
 	return (
 		<img
-			className={`${flipped ? GetStartedCSS["arrow--flipped-true"] : ""} ${withinContainer ? "container-fluid px-0" : arrowSpaceClasses}`}
+			className={`${flipped ? CSS["arrow--flipped-true"] : ""} ${withinContainer ? "container-fluid px-0" : arrowSpaceClasses}`}
 			src={ArrowImage}
 			alt="An arrow pointing to the next step."
 		/>
