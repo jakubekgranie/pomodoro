@@ -1,4 +1,4 @@
-import type { ReactElement ,PropsWithChildren } from "react";
+import type { PropsWithChildren, ReactElement } from "react";
 
 import ContentDock from "../../atoms/ContentDock/";
 import SumBox from "../../atoms/SumBox/SumBox";
@@ -8,14 +8,12 @@ import type IRoutedContent from "../../../interfaces/IRoutedContent";
 import ArrowImage from "../../../assets/triple-arrow-vecteezy.webp";
 import CSS from "./GetStarted.module.css";
 
-interface IStepCardProps {
+interface IStepCardProps extends PropsWithChildren {
 	SVGValue: ReactElement;
 	title: string;
 }
-function StepCard(
-	props: PropsWithChildren<IStepCardProps>,
-): ReactElement {
-	const { SVGValue, title, children } = props;
+function StepCard(props: IStepCardProps): ReactElement {
+	const { SVGValue, title, children }: IStepCardProps = props;
 	return (
 		<div className="col-3 d-flex flex-column align-items-center gap-3">
 			<svg

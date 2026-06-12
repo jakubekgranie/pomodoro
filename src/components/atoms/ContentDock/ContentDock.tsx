@@ -2,13 +2,11 @@ import { useEffect, type PropsWithChildren, type ReactElement } from "react";
 
 import type IRoutedContent from "../../../interfaces/IRoutedContent";
 
-type IProps = IRoutedContent & {
+interface IProps extends IRoutedContent, PropsWithChildren {
 	sectionId: number;
 	className?: string;
 };
-export default function ContentDock(
-	props: PropsWithChildren<IProps>,
-): ReactElement {
+export default function ContentDock(	props: IProps): ReactElement {
 	useEffect(() => props.changeCurrentSection(props.sectionId), []);
 
 	return (
