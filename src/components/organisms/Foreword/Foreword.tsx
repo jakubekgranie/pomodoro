@@ -19,13 +19,14 @@ import CSS from "./Foreword.module.less";
 interface IInputProps<T> {
 	title: string;
 	type: string;
+    maxLength: number;
 	state: T;
 	changeState: Dispatch<SetStateAction<T>>;
 }
 
 const textStandard: string = `fw-bold ${CSS.text_descriptor}`;
 function Input<T extends string | number>(props: IInputProps<T>): ReactElement {
-	const { title, type, state, changeState } = props;
+	const { title, type, maxLength, state, changeState }: IInputProps<T> = props;
 
 	return (
 		<div className="input-group px-0">
@@ -37,6 +38,7 @@ function Input<T extends string | number>(props: IInputProps<T>): ReactElement {
 			<input
 				type={type}
 				value={state}
+                maxLength={maxLength}
 				onChange={(e: ChangeEvent<HTMLInputElement>) =>
 					changeState(
 						(type === "number"
@@ -44,7 +46,7 @@ function Input<T extends string | number>(props: IInputProps<T>): ReactElement {
 							: e.currentTarget.value) as T,
 					)
 				}
-				className={`form-control border-danger bg-danger-subtle text-danger ${CSS.input}`}
+				className="form-control border-danger bg-danger-subtle text-danger"
 			/>
 		</div>
 	);
@@ -87,24 +89,28 @@ export default function Foreword(props: IRoutedContent): ReactElement {
 						<Input
 							title="Name"
 							type="text"
+                            maxLength={14}
 							state={name}
 							changeState={changeName}
 						/>
 						<Input
 							title="Surname"
 							type="text"
+                            maxLength={20}
 							state={surname}
 							changeState={changeSurname}
 						/>
 						<Input
 							title="Age"
 							type="number"
+                            maxLength={3}
 							state={age}
 							changeState={changeAge}
 						/>
 						<Input
 							title="Amount"
 							type="number"
+                            maxLength={4}
 							state={amount}
 							changeState={changeAmount}
 						/>
