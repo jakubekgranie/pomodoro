@@ -1,8 +1,8 @@
 import { type ReactElement, useState } from "react";
 import { BrowserRouter } from "react-router-dom";
 
-import Nav from "../../molecules/Nav";
-import NavRoutes from "../../molecules/NavRoutes";
+import Nav from "../../molecules/Nav/";
+import NavRoutes from "../../molecules/NavRoutes/";
 
 import type { stateSet } from "../../../types/stateSet";
 

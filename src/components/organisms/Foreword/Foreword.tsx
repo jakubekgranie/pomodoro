@@ -6,9 +6,9 @@ import {
 	type SetStateAction,
 } from "react";
 
-import ContentDock from "../../atoms/ContentDock";
-import SectionHeading from "../../atoms/SectionHeading";
-import SumBox from "../../atoms/SumBox";
+import ContentDock from "../../atoms/ContentDock/";
+import SectionHeading from "../../atoms/SectionHeading/";
+import SumBox from "../../atoms/SumBox/SumBox";
 
 import type IRoutedContent from "../../../interfaces/IRoutedContent";
 import type { stateSet } from "../../../types/stateSet";

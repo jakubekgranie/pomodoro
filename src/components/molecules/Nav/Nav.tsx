@@ -1,8 +1,8 @@
 import { type ReactElement } from "react";
 import { Link } from "react-router-dom";
 
-import logo from "../../assets/tomato.png";
-import NavCSS from "../../css/Nav.module.css";
+import logo from "../../../assets/tomato.png";
+import CSS from "./Nav.module.css";
 
 interface IRoute {
 	name: string;
@@ -33,13 +33,13 @@ export default function Nav(props: IProps): ReactElement<HTMLDivElement> {
 				<h3 className="m-0 text-danger-emphasis fw-semibold fs-4">
 					Pomodoro
 				</h3>
-				<img src={logo} className={NavCSS.logo} />
+				<img src={logo} className={CSS.logo} />
 			</div>
 			<div className="btn-group w-fit d-flex align-items-center">
 				{buttons.map((value, index) => (
 					<Link
 						key={index}
-						className={`btn btn-outline-danger border-2 ${props.currentSection === index ? "fw-bolder" : "fw-normal"} ${NavCSS["button--kind-nav"]}`}
+						className={`btn btn-outline-danger border-2 ${props.currentSection === index ? "fw-bolder" : "fw-normal"} ${CSS["button--kind-nav"]}`}
 						to={value.path}
 					>
 						<p className="m-0">{value.name}</p>
