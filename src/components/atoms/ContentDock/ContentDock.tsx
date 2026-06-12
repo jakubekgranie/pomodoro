@@ -5,15 +5,16 @@ import type IRoutedContent from "../../../interfaces/IRoutedContent";
 interface IProps extends IRoutedContent, PropsWithChildren {
 	sectionId: number;
 	className?: string;
-};
-export default function ContentDock(	props: IProps): ReactElement {
-	useEffect(() => props.changeCurrentSection(props.sectionId), []);
+}
+export default function ContentDock(props: IProps): ReactElement {
+	const { sectionId, className, children }: IProps = props;
+	useEffect(() => props.changeCurrentSection(sectionId), []);
 
 	return (
 		<main
-			className={`d-flex flex-grow-1 py-4 px-5 d-flex justify-content-center ${props.className ?? ""}`}
+			className={`d-flex flex-grow-1 py-4 px-5 d-flex justify-content-center ${className ?? ""}`.trim()}
 		>
-			{props.children}
+			{children}
 		</main>
 	);
 }
