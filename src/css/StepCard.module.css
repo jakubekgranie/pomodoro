@@ -1,8 +1,0 @@
-.icon {
-    width: 5rem;
-    aspect-ratio: 1;
-}
-.path_group {
-    fill: var(--bs-danger);
-    fill-rule: evenodd;
-}

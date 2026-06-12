@@ -1,14 +1,37 @@
-import type { ReactElement } from "react";
+import type { ReactElement ,PropsWithChildren } from "react";
 
-import SumBox from "./SumBox";
+import ContentDock from "../../atoms/ContentDock/";
+import SumBox from "../../atoms/SumBox/SumBox";
 
-import ContentDock from "./ContentDock";
-import StepCard from "./StepCard";
+import type IRoutedContent from "../../../interfaces/IRoutedContent";
 
-import GetStartedCSS from "./css/GetStarted.module.css";
-import ArrowImage from "./assets/triple-arrow-vecteezy.webp";
+import ArrowImage from "../../../assets/triple-arrow-vecteezy.webp";
+import CSS from "./GetStarted.module.css";
 
-import type IRoutedContent from "./IRoutedContent";
+interface IStepCardProps {
+	SVGValue: ReactElement;
+	title: string;
+}
+function StepCard(
+	props: PropsWithChildren<IStepCardProps>,
+): ReactElement {
+	const { SVGValue, title, children } = props;
+	return (
+		<div className="col-3 d-flex flex-column align-items-center gap-3">
+			<svg
+				className={`ratio ratio-1x1 ${CSS.icon}`}
+				viewBox="0 0 16 16"
+				xmlns="http://www.w3.org/2000/svg"
+			>
+				<g className={CSS.path_group}>{SVGValue}</g>
+			</svg>
+			<div className="d-flex flex-column gap-2">
+				<h2 className="fs-4 m-0 text-center">{title}</h2>
+				<p className="w-fit text-center m-0">{children}</p>
+			</div>
+		</div>
+	);
+}
 
 interface IArrowProps {
 	withinContainer?: boolean;
@@ -19,7 +42,7 @@ function Arrow(props: IArrowProps): ReactElement {
 	const { withinContainer, flipped } = props;
 	return (
 		<img
-			className={`${flipped ? GetStartedCSS["arrow--flipped-true"] : ""} ${withinContainer ? "container-fluid px-0" : arrowSpaceClasses}`}
+			className={`${flipped ? CSS["arrow--flipped-true"] : ""} ${withinContainer ? "container-fluid px-0" : arrowSpaceClasses}`}
 			src={ArrowImage}
 			alt="An arrow pointing to the next step."
 		/>
@@ -35,7 +58,7 @@ export default function GetStarted(props: IRoutedContent): ReactElement {
 			<SumBox
 				title="Pomodoro 101"
 				generalContainerClasses="d-flex flex-column"
-				childrenContainerClasses="row mx-0 flex-grow-1 align-items-center px-5"
+				childrenContainerClasses="row flex-grow-1 mx-0 align-items-center p-5"
 			>
 				<StepCard
 					title="1. Planning"

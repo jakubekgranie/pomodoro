@@ -1,0 +1,11 @@
+.arrow--flipped-true{
+    transform: scale(-1, -1);
+}
+
+.icon {
+	width: 5rem;
+}
+.path_group {
+	fill: var(--bs-danger);
+	fill-rule: evenodd;
+}
