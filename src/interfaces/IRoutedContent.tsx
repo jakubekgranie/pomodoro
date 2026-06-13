@@ -1,3 +1,5 @@
+import type { Dispatch, SetStateAction } from "react";
+
 export default interface IRoutedContent {
-	changeCurrentSection: React.Dispatch<React.SetStateAction<number>>;
+	changeCurrentSection: Dispatch<SetStateAction<number>>;
 }

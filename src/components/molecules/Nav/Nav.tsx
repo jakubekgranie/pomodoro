@@ -4,29 +4,15 @@ import { Link } from "react-router-dom";
 import logo from "../../../assets/tomato.png";
 import CSS from "./Nav.module.css";
 
-interface IRoute {
-	name: string;
-	path: string;
-}
-interface IProps{
-    currentSection: number;
+interface IProps {
+	currentSection: number;
 }
 export default function Nav(props: IProps): ReactElement<HTMLDivElement> {
-	const buttons: IRoute[] = [
-			{
-				name: "Synopsis",
-				path: "/",
-			},
-			{
-				name: "Get Started",
-				path: "/get-started",
-			},
-			{
-				name: "Foreword",
-				path: "/foreword",
-			},
-		];
-
+	interface IRoute {
+		name: string;
+		path: string;
+	}
+    
 	return (
 		<nav className="d-flex align-center justify-content-between px-5 py-3 bg-danger-subtle">
 			<div className="border border-3 border-danger rounded-2 d-flex flex-row-reverse py-2 px-3 gap-2 align-items-center w-fit">
@@ -36,7 +22,22 @@ export default function Nav(props: IProps): ReactElement<HTMLDivElement> {
 				<img src={logo} className={CSS.logo} />
 			</div>
 			<div className="btn-group w-fit d-flex align-items-center">
-				{buttons.map((value, index) => (
+				{(
+					[
+						{
+							name: "Synopsis",
+							path: "/",
+						},
+						{
+							name: "Get Started",
+							path: "/get-started",
+						},
+						{
+							name: "Foreword",
+							path: "/foreword",
+						},
+					] as IRoute[]
+				).map((value, index) => (
 					<Link
 						key={index}
 						className={`btn btn-outline-danger border-2 ${props.currentSection === index ? "fw-bolder" : "fw-normal"} ${CSS["button--kind-nav"]}`}
