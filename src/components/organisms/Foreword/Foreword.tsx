@@ -1,9 +1,10 @@
 import {
-	useState,
-	type ChangeEvent,
-	type Dispatch,
-	type ReactElement,
-	type SetStateAction,
+    useState,
+    type ChangeEvent,
+    type Dispatch,
+    type FocusEvent,
+    type ReactElement,
+    type SetStateAction,
 } from "react";
 
 import ContentDock from "../../atoms/ContentDock/";
@@ -16,17 +17,38 @@ import type { stateSet } from "../../../types/stateSet";
 import pomodoroClock from "../../../assets/Il_pomodoro.jpg";
 import CSS from "./Foreword.module.less";
 
-interface IInputProps<T> {
+interface IBaseInputProps<T> {
 	title: string;
 	type: string;
-    maxLength: number;
+	maxLength: number;
 	state: T;
 	changeState: Dispatch<SetStateAction<T>>;
 }
 
+interface IRegexProps {
+	validationRegex: RegExp;
+}
+interface IInputProps<T> extends IBaseInputProps<T>, IRegexProps {
+	dispatch: (e: ChangeEvent<HTMLInputElement>) => void;
+}
+
+type InputComponent = ReactElement<HTMLInputElement>;
+type supportedInputTypes = string | number;
+
 const textStandard: string = `fw-bold ${CSS.text_descriptor}`;
-function Input<T extends string | number>(props: IInputProps<T>): ReactElement {
-	const { title, type, maxLength, state, changeState }: IInputProps<T> = props;
+
+function Input<T extends supportedInputTypes>({
+	title,
+	type,
+	maxLength,
+	state,
+	changeState,
+	dispatch,
+	validationRegex,
+}: IInputProps<T>): InputComponent {
+	const [lastProperValue, updateLastProper]: stateSet<string> = useState(
+		state.toString(),
+	);
 
 	return (
 		<div className="input-group px-0">
@@ -38,21 +60,89 @@ function Input<T extends string | number>(props: IInputProps<T>): ReactElement {
 			<input
 				type={type}
 				value={state}
-                maxLength={maxLength}
-				onChange={(e: ChangeEvent<HTMLInputElement>) =>
-					changeState(
-						(type === "number"
-							? Number.parseInt(e.currentTarget.value)
-							: e.currentTarget.value) as T,
-					)
-				}
+				maxLength={maxLength}
+				onChange={dispatch}
+				onBlur={({
+					currentTarget: { value },
+				}: FocusEvent<HTMLInputElement>) => {
+					if (value.match(validationRegex)) updateLastProper(value);
+					else {
+						const adjustedLastProper: supportedInputTypes =
+							type === "number"
+								? Number.parseInt(lastProperValue)
+								: lastProperValue;
+						changeState(adjustedLastProper as T);
+					}
+				}}
 				className="form-control border-danger bg-danger-subtle text-danger"
 			/>
 		</div>
 	);
 }
 
-export default function Foreword(props: IRoutedContent): ReactElement {
+interface ITextInputProps extends IBaseInputProps<string>, IRegexProps {}
+
+function TextInput({
+	title,
+	type,
+	maxLength,
+	state,
+	changeState,
+	validationRegex,
+}: ITextInputProps): InputComponent {
+	return (
+		<Input
+			title={title}
+			type={type}
+			maxLength={maxLength}
+			state={state}
+			changeState={changeState}
+			dispatch={({ currentTarget: { value } }) => changeState(value)}
+			validationRegex={validationRegex}
+		></Input>
+	);
+}
+
+interface IIntegerInputProps extends IBaseInputProps<number> {
+	rangeStart: number;
+	rangeEnd: number;
+}
+function IntegerInput({
+	title,
+	type,
+	maxLength,
+	state,
+	changeState,
+	rangeStart,
+	rangeEnd,
+}: IIntegerInputProps): InputComponent {
+	return (
+		<Input
+			title={title}
+			type={type}
+			maxLength={maxLength}
+			state={state}
+			changeState={changeState}
+			dispatch={({ currentTarget: { value } }) => {
+				value = value.trim();
+				if (value.length === 0) changeState(1);
+				else if (value.match(/^\d*$/)) {
+					const convertedValue = Number.parseInt(value);
+					if (
+						convertedValue >= rangeStart &&
+						convertedValue < rangeEnd
+					)
+						changeState(convertedValue);
+				}
+			}}
+			validationRegex={new RegExp(`^\\d{${(rangeStart.toString().length, rangeEnd.toString().length)}}$`)}
+		/>
+	);
+}
+
+export default function Foreword({
+	changeCurrentSection,
+}: IRoutedContent): ReactElement {
 	const [name, changeName]: stateSet<string> = useState(""),
 		[surname, changeSurname]: stateSet<string> = useState(""),
 		[age, changeAge]: stateSet<number> = useState(18),
@@ -61,7 +151,7 @@ export default function Foreword(props: IRoutedContent): ReactElement {
 	return (
 		<ContentDock
 			sectionId={2}
-			changeCurrentSection={props.changeCurrentSection}
+			changeCurrentSection={changeCurrentSection}
 			className="row align-items-center flex-column row-gap-5"
 		>
 			<div className="w-fit">
@@ -86,33 +176,39 @@ export default function Foreword(props: IRoutedContent): ReactElement {
 					childrenContainerClasses="p-4"
 				>
 					<form className="container-fluid d-flex flex-column row-gap-2 px-0">
-						<Input
+						<TextInput
 							title="Name"
 							type="text"
-                            maxLength={14}
+							maxLength={14}
 							state={name}
 							changeState={changeName}
+							validationRegex={/^[A-Z][a-z]{1,12}$/}
 						/>
-						<Input
+						<TextInput
 							title="Surname"
 							type="text"
-                            maxLength={20}
+							maxLength={20}
 							state={surname}
 							changeState={changeSurname}
+							validationRegex={/^[A-Z][a-z]{1,24}$/}
 						/>
-						<Input
+						<IntegerInput
 							title="Age"
 							type="number"
-                            maxLength={3}
+							maxLength={3}
 							state={age}
 							changeState={changeAge}
+							rangeStart={18}
+							rangeEnd={121}
 						/>
-						<Input
+						<IntegerInput
 							title="Amount"
 							type="number"
-                            maxLength={4}
+							maxLength={4}
 							state={amount}
 							changeState={changeAmount}
+							rangeStart={1}
+							rangeEnd={100}
 						/>
 						<input
 							readOnly={true}
