@@ -14,7 +14,6 @@ import SumBox from "../../atoms/SumBox/SumBox";
 import type IRoutedContent from "../../../interfaces/IRoutedContent";
 import type { stateSet } from "../../../types/stateSet";
 
-import pomodoroClock from "../../../assets/Il_pomodoro.jpg";
 import CSS from "./Foreword.module.less";
 
 interface IBaseInputProps<T> {
@@ -158,18 +157,14 @@ export default function Foreword({
 				<SectionHeading>Get Your Pomodoro</SectionHeading>
 				<div className="container-fluid px-0 bg-danger rounded-pill pt-1 mt-1" />
 			</div>
-			<div className="container-fluid row d-flex column-gap-4 justify-content-center">
-				<SumBox
-					title="PomoClock® (PLN 20)"
-					generalContainerClasses="d-flex flex-column w-fit"
-					childrenContainerClasses="justify-content-center align-items-stretch p-4 flex-grow-1"
-				>
-					<img
-						className="rounded-2"
-						src={pomodoroClock}
-						alt="A Pomodoro clock."
-					/>
-				</SumBox>
+			<div className="container-fluid row d-flex column-gap-5 justify-content-center align-items-center">
+                <div className="card col-3 px-0 border-danger border-2">
+                    <div className={`card-img-top ${CSS.image_background}`}/>
+                    <div className="card-body bg-">
+                        <h5 className="card-title">PomoClock®</h5>
+                        <p className="card-text">Our official time tracking device, tuned to perfection for Your needs.</p>
+                    </div>
+                </div>
 				<SumBox
 					title="PomodoroShop®"
 					generalContainerClasses="col-3"
@@ -212,7 +207,7 @@ export default function Foreword({
 						/>
 						<input
 							readOnly={true}
-							value={`Buy ${amount} Pomodoro${amount !== 1 ? "s" : ""}`}
+							value={`Buy ${amount} Pomodoro${amount !== 1 ? "s" : ""} ($${amount * 5})`}
 							className={`mt-3 btn btn-danger ${textStandard}`}
 						/>
 					</form>
