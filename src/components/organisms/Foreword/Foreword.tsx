@@ -16,7 +16,7 @@ import SumBox from "../../atoms/SumBox/SumBox";
 import type IRoutedContent from "../../../interfaces/IRoutedContent";
 import type { stateSet } from "../../../types/stateSet";
 
-import CSS from "./Foreword.module.less";
+import CSS from "./Foreword.module.css";
 
 interface IBaseInputProps<T> {
 	title: string;
@@ -25,12 +25,10 @@ interface IBaseInputProps<T> {
 	changeState: Dispatch<SetStateAction<T>>;
 }
 
-interface IRegexProps {
-	validationRegex: RegExp;
-}
-interface IInputProps<T> extends IBaseInputProps<T>, IRegexProps {
+interface IInputProps<T> extends IBaseInputProps<T> {
 	type: string;
-	dispatch: (e: ChangeEvent<HTMLInputElement>) => void;
+	onChange: (e: ChangeEvent<HTMLInputElement>) => void;
+	onBlurValidator: (value: string) => boolean;
 }
 
 type InputComponent = ReactElement<HTMLInputElement>;
@@ -44,8 +42,8 @@ function Input<T extends supportedInputTypes>({
 	maxLength,
 	state,
 	changeState,
-	dispatch,
-	validationRegex,
+	onChange,
+	onBlurValidator,
 }: IInputProps<T>): InputComponent {
 	let lastProperValue: RefObject<string> = useRef(state.toString());
 
@@ -60,22 +58,17 @@ function Input<T extends supportedInputTypes>({
 				type={type}
 				value={state}
 				maxLength={maxLength}
-				onChange={dispatch}
+				onChange={onChange}
 				onBlur={({
 					currentTarget: { value },
 				}: FocusEvent<HTMLInputElement>) => {
-					if (value.match(validationRegex))
-						lastProperValue.current = value;
-					else {
-						const currentLastProper: string =
-							lastProperValue.current;
-
+					if (onBlurValidator(value)) lastProperValue.current = value;
+					else
 						changeState(
 							(type === "number"
-								? Number.parseInt(currentLastProper)
-								: currentLastProper) as T,
+								? Number.parseInt(lastProperValue.current)
+								: lastProperValue.current.toString()) as T,
 						);
-					}
 				}}
 				className="form-control border-danger bg-danger-subtle text-danger"
 			/>
@@ -83,7 +76,9 @@ function Input<T extends supportedInputTypes>({
 	);
 }
 
-interface ITextInputProps extends IBaseInputProps<string>, IRegexProps {}
+interface ITextInputProps extends IBaseInputProps<string> {
+	validationRegex: RegExp;
+}
 
 function TextInput({
 	title,
@@ -99,10 +94,10 @@ function TextInput({
 			maxLength={maxLength}
 			state={state}
 			changeState={changeState}
-			dispatch={({ currentTarget: { value } }) =>
+			onChange={({ currentTarget: { value } }) =>
 				changeState(value.trim().replace(/[^A-Za-z]/g, ""))
 			}
-			validationRegex={validationRegex}
+			onBlurValidator={(value: string) => validationRegex.test(value)}
 		></Input>
 	);
 }
@@ -119,6 +114,8 @@ function IntegerInput({
 	rangeStart,
 	rangeEnd,
 }: IIntegerInputProps): InputComponent {
+	const isNumber: RegExp = /^\d+$/;
+
 	return (
 		<Input
 			title={title}
@@ -126,21 +123,19 @@ function IntegerInput({
 			maxLength={maxLength}
 			state={state}
 			changeState={changeState}
-			dispatch={({ currentTarget: { value } }) => {
-				value = value.trim();
-				if (value.length === 0) changeState(rangeStart);
-				else if (value.match(/^\d*$/)) {
-					const convertedValue = Number.parseInt(value);
-					if (convertedValue < rangeStart) changeState(rangeStart);
-					else if (convertedValue >= rangeEnd) changeState(rangeEnd);
-					else changeState(convertedValue);
-				}
+			onChange={({ currentTarget: { value } }) => {
+				if (value.length < 5 && /^\d+$/.test(value.trim()))
+                    changeState(Number.parseInt(value));
 			}}
-			validationRegex={
-				new RegExp(
-					`^\\d{${rangeStart.toString().length},${rangeEnd.toString().length}}$`,
-				)
-			}
+			onBlurValidator={(value) => {
+				if (isNumber.test(value)) {
+					const numericalValue: number = Number.parseInt(value);
+					return (
+						numericalValue >= rangeStart &&
+						numericalValue < rangeEnd
+					);
+				} else return false;
+			}}
 		/>
 	);
 }
