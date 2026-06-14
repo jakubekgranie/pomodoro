@@ -124,6 +124,7 @@ function IntegerInput({
 			state={state}
 			changeState={changeState}
 			onChange={({ currentTarget: { value } }) => {
+                value = value.trim();
 				if (value.length < 5 && /^\d+$/.test(value.trim()))
                     changeState(Number.parseInt(value));
 			}}
