@@ -18,7 +18,11 @@ import type { stateSet } from "../../../types/stateSet";
 
 import CSS from "./Foreword.module.css";
 
-interface IBaseInputProps<T> {
+type booleanRef = RefObject<boolean>;
+interface IValidityCheckProp {
+	validity?: RefObject<boolean>;
+}
+interface IBaseInputProps<T> extends IValidityCheckProp {
 	title: string;
 	maxLength: number;
 	state: T;
@@ -43,6 +47,7 @@ function Input<T extends supportedInputTypes>({
 	state,
 	changeState,
 	onChange,
+	validity,
 	onBlurValidator,
 }: IInputProps<T>): InputComponent {
 	let lastProperValue: RefObject<string> = useRef(state.toString());
@@ -62,7 +67,10 @@ function Input<T extends supportedInputTypes>({
 				onBlur={({
 					currentTarget: { value },
 				}: FocusEvent<HTMLInputElement>) => {
-					if (onBlurValidator(value)) lastProperValue.current = value;
+					const isValid: boolean = onBlurValidator(value);
+					validity!.current = isValid;
+
+					if (isValid) lastProperValue.current = value;
 					else
 						changeState(
 							(type === "number"
@@ -85,6 +93,7 @@ function TextInput({
 	maxLength,
 	state,
 	changeState,
+	validity,
 	validationRegex,
 }: ITextInputProps): InputComponent {
 	return (
@@ -97,6 +106,7 @@ function TextInput({
 			onChange={({ currentTarget: { value } }) =>
 				changeState(value.trim().replace(/[^A-Za-z]/g, ""))
 			}
+			validity={validity!}
 			onBlurValidator={(value: string) => validationRegex.test(value)}
 		></Input>
 	);
@@ -111,6 +121,7 @@ function IntegerInput({
 	maxLength,
 	state,
 	changeState,
+	validity,
 	rangeStart,
 	rangeEnd,
 }: IIntegerInputProps): InputComponent {
@@ -124,10 +135,11 @@ function IntegerInput({
 			state={state}
 			changeState={changeState}
 			onChange={({ currentTarget: { value } }) => {
-                value = value.trim();
+				value = value.trim();
 				if (value.length < 5 && /^\d+$/.test(value.trim()))
-                    changeState(Number.parseInt(value));
+					changeState(Number.parseInt(value));
 			}}
+			validity={validity!}
 			onBlurValidator={(value) => {
 				if (isNumber.test(value)) {
 					const numericalValue: number = Number.parseInt(value);
@@ -153,7 +165,61 @@ export default function Foreword({
 			combinedName: string;
 			age: number;
 			amount: number;
-		}[] = [];
+		}[] = [],
+		inputs: {
+			text: Set<ITextInputProps>;
+			integer: Set<IIntegerInputProps>;
+		} = {
+			text: new Set([
+				{
+					title: "Name",
+					maxLength: 14,
+					state: name,
+					changeState: changeName,
+					validationRegex: /^[A-Z][a-z]{1,12}$/,
+				},
+				{
+					title: "Surname",
+					maxLength: 20,
+					state: surname,
+					changeState: changeSurname,
+					validationRegex: /^[A-Z][a-z]{1,24}$/,
+				},
+			]),
+			integer: new Set([
+				{
+					title: "Age",
+					maxLength: 3,
+					state: age,
+					changeState: changeAge,
+					rangeStart: 18,
+					rangeEnd: 121,
+				},
+				{
+					title: "Amount",
+					maxLength: 4,
+					state: amount,
+					changeState: changeAmount,
+					rangeStart: 1,
+					rangeEnd: 100,
+				},
+			]),
+		};
+	const inputValidityTable: booleanRef[] = [];
+
+	type validityInterface = IValidityCheckProp;
+	type validitySet = Set<validityInterface>;
+	[...(inputs.text as validitySet)]
+		.concat([...(inputs.integer as validitySet)])
+		.forEach((component: validityInterface) => {
+			const validity: booleanRef = useRef(false);
+
+			component.validity = validity;
+			inputValidityTable.push(validity);
+		});
+
+	Object.freeze(inputs);
+	Object.freeze(inputValidityTable);
 
 	return (
 		<ContentDock
@@ -182,26 +248,7 @@ export default function Foreword({
 					childrenContainerClasses="p-4"
 				>
 					<form className="container-fluid d-flex flex-column row-gap-2 px-0">
-						{(
-							[
-								...new Set<ITextInputProps>([
-									{
-										title: "Name",
-										maxLength: 14,
-										state: name,
-										changeState: changeName,
-										validationRegex: /^[A-Z][a-z]{1,12}$/,
-									},
-									{
-										title: "Surname",
-										maxLength: 20,
-										state: surname,
-										changeState: changeSurname,
-										validationRegex: /^[A-Z][a-z]{1,24}$/,
-									},
-								]),
-							] as ITextInputProps[]
-						).map(
+						{[...inputs.text].map(
 							(
 								{
 									title,
@@ -222,28 +269,7 @@ export default function Foreword({
 								/>
 							),
 						)}
-						{(
-							[
-								...new Set<IIntegerInputProps>([
-									{
-										title: "Age",
-										maxLength: 3,
-										state: age,
-										changeState: changeAge,
-										rangeStart: 18,
-										rangeEnd: 121,
-									},
-									{
-										title: "Amount",
-										maxLength: 4,
-										state: amount,
-										changeState: changeAmount,
-										rangeStart: 1,
-										rangeEnd: 100,
-									},
-								]),
-							] as IIntegerInputProps[]
-						).map(
+						{[...inputs.integer].map(
 							(
 								{
 									title,
