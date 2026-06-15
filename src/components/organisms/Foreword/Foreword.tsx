@@ -204,8 +204,8 @@ export default function Foreword({
 					rangeEnd: 100,
 				},
 			]),
-		};
-	const inputValidityTable: booleanRef[] = [];
+		},
+    inputValidityTable: booleanRef[] = [];
 
 	type validityInterface = IValidityCheckProp;
 	type validitySet = Set<validityInterface>;
