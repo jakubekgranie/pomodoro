@@ -16,17 +16,18 @@ import SumBox from "../../atoms/SumBox/SumBox";
 import type IRoutedContent from "../../../interfaces/IRoutedContent";
 import type { stateSet } from "../../../types/stateSet";
 
-import CSS from "./Foreword.module.css";
+import CSS from "./Foreword.module.less";
 
-type booleanRef = RefObject<boolean>;
+type stateModifier<T> = Dispatch<SetStateAction<T>>;
+
 interface IValidityCheckProp {
-	validity?: RefObject<boolean>;
+	changeValidity?: stateModifier<boolean>;
 }
 interface IBaseInputProps<T> extends IValidityCheckProp {
 	title: string;
 	maxLength: number;
 	state: T;
-	changeState: Dispatch<SetStateAction<T>>;
+	changeState: stateModifier<T>;
 }
 
 interface IInputProps<T> extends IBaseInputProps<T> {
@@ -47,7 +48,7 @@ function Input<T extends supportedInputTypes>({
 	state,
 	changeState,
 	onChange,
-	validity,
+	changeValidity,
 	onBlurValidator,
 }: IInputProps<T>): InputComponent {
 	let lastProperValue: RefObject<string> = useRef(state.toString());
@@ -68,7 +69,7 @@ function Input<T extends supportedInputTypes>({
 					currentTarget: { value },
 				}: FocusEvent<HTMLInputElement>) => {
 					const isValid: boolean = onBlurValidator(value);
-					validity!.current = isValid;
+					changeValidity!(isValid);
 
 					if (isValid) lastProperValue.current = value;
 					else
@@ -93,7 +94,7 @@ function TextInput({
 	maxLength,
 	state,
 	changeState,
-	validity,
+	changeValidity,
 	validationRegex,
 }: ITextInputProps): InputComponent {
 	return (
@@ -103,10 +104,10 @@ function TextInput({
 			maxLength={maxLength}
 			state={state}
 			changeState={changeState}
+			changeValidity={changeValidity}
 			onChange={({ currentTarget: { value } }) =>
 				changeState(value.trim().replace(/[^A-Za-z]/g, ""))
 			}
-			validity={validity!}
 			onBlurValidator={(value: string) => validationRegex.test(value)}
 		></Input>
 	);
@@ -121,7 +122,7 @@ function IntegerInput({
 	maxLength,
 	state,
 	changeState,
-	validity,
+	changeValidity,
 	rangeStart,
 	rangeEnd,
 }: IIntegerInputProps): InputComponent {
@@ -134,12 +135,12 @@ function IntegerInput({
 			maxLength={maxLength}
 			state={state}
 			changeState={changeState}
+			changeValidity={changeValidity}
 			onChange={({ currentTarget: { value } }) => {
 				value = value.trim();
 				if (value.length < 5 && /^\d+$/.test(value.trim()))
 					changeState(Number.parseInt(value));
 			}}
-			validity={validity!}
 			onBlurValidator={(value) => {
 				if (isNumber.test(value)) {
 					const numericalValue: number = Number.parseInt(value);
@@ -159,24 +160,42 @@ export default function Foreword({
 	const [name, changeName]: stateSet<string> = useState(""),
 		[surname, changeSurname]: stateSet<string> = useState(""),
 		[age, changeAge]: stateSet<number> = useState(18),
-		[amount, changeAmount]: stateSet<number> = useState(1),
-		alertBox: RefObject<null> = useRef(null),
-		alerts: {
-			combinedName: string;
-			age: number;
-			amount: number;
-		}[] = [],
-		inputs: {
-			text: Set<ITextInputProps>;
-			integer: Set<IIntegerInputProps>;
+		[amount, changeAmount]: stateSet<number> = useState(1);
+
+	interface ISuccessAlert {
+		combinedName: string;
+		age: number;
+		amount: number;
+	}
+	const [alerts, modifyAlertList]: [
+		ISuccessAlert[],
+		stateModifier<ISuccessAlert[]>,
+	] = useState<ISuccessAlert[]>([]);
+
+	interface IInitialValidityStatus {
+		isValid: boolean;
+	}
+
+	interface IIntegerInputKit
+		extends IInitialValidityStatus, IIntegerInputProps {}
+
+	interface ITextInputKit extends IInitialValidityStatus, ITextInputProps {}
+
+	interface IInputSetupKit
+		extends IInitialValidityStatus, IValidityCheckProp {}
+
+	const inputs: {
+			text: ITextInputKit[];
+			integer: IIntegerInputKit[];
 		} = {
-			text: new Set([
+			text: [
 				{
 					title: "Name",
 					maxLength: 14,
 					state: name,
 					changeState: changeName,
 					validationRegex: /^[A-Z][a-z]{1,12}$/,
+					isValid: false,
 				},
 				{
 					title: "Surname",
@@ -184,9 +203,10 @@ export default function Foreword({
 					state: surname,
 					changeState: changeSurname,
 					validationRegex: /^[A-Z][a-z]{1,24}$/,
+					isValid: false,
 				},
-			]),
-			integer: new Set([
+			],
+			integer: [
 				{
 					title: "Age",
 					maxLength: 3,
@@ -194,6 +214,7 @@ export default function Foreword({
 					changeState: changeAge,
 					rangeStart: 18,
 					rangeEnd: 121,
+					isValid: true,
 				},
 				{
 					title: "Amount",
@@ -202,24 +223,20 @@ export default function Foreword({
 					changeState: changeAmount,
 					rangeStart: 1,
 					rangeEnd: 100,
+					isValid: true,
 				},
-			]),
+			],
 		},
-    inputValidityTable: booleanRef[] = [];
+		inputValidityTable: boolean[] = [];
 
-	type validityInterface = IValidityCheckProp;
-	type validitySet = Set<validityInterface>;
-	[...(inputs.text as validitySet)]
-		.concat([...(inputs.integer as validitySet)])
-		.forEach((component: validityInterface) => {
-			const validity: booleanRef = useRef(false);
+	[...inputs.text, ...inputs.integer].forEach((component: IInputSetupKit) => {
+		const [validity, changeValidity]: stateSet<boolean> = useState(
+			component.isValid,
+		);
 
-			component.validity = validity;
-			inputValidityTable.push(validity);
-		});
-
-	Object.freeze(inputs);
-	Object.freeze(inputValidityTable);
+		component.changeValidity = changeValidity;
+		inputValidityTable.push(validity);
+	});
 
 	return (
 		<ContentDock
@@ -255,6 +272,7 @@ export default function Foreword({
 									maxLength,
 									state,
 									changeState,
+									changeValidity,
 									validationRegex,
 								}: ITextInputProps,
 								index: number,
@@ -264,6 +282,7 @@ export default function Foreword({
 									maxLength={maxLength}
 									state={state}
 									changeState={changeState}
+									changeValidity={changeValidity}
 									validationRegex={validationRegex}
 									key={index}
 								/>
@@ -276,6 +295,7 @@ export default function Foreword({
 									maxLength,
 									state,
 									changeState,
+									changeValidity,
 									rangeStart,
 									rangeEnd,
 								}: IIntegerInputProps,
@@ -286,6 +306,7 @@ export default function Foreword({
 									maxLength={maxLength}
 									state={state}
 									changeState={changeState}
+									changeValidity={changeValidity}
 									rangeStart={rangeStart}
 									rangeEnd={rangeEnd}
 									key={index}
@@ -296,29 +317,78 @@ export default function Foreword({
 							readOnly={true}
 							value={`Buy ${amount} PomoClock${amount !== 1 ? "s" : ""} ($${amount * 5})`}
 							className={`mt-3 btn btn-danger ${textStandard}`}
-							disabled={
-								name.trim() !== "" && surname.trim() !== ""
-									? false
-									: true
-							}
+							disabled={inputValidityTable.includes(false)}
 							onClick={(): void => {
 								const parsedName: string = name.trim(),
 									parsedSurname: string = surname.trim();
 								if (parsedName !== "" && parsedSurname !== "")
-									alerts.push({
-										combinedName: `${parsedName} ${parsedSurname}`,
-										age,
-										amount,
-									});
+									modifyAlertList(
+										(oldList: ISuccessAlert[]) => [
+											...oldList,
+											{
+												combinedName: `${parsedName} ${parsedSurname}`,
+												age,
+												amount,
+											},
+										],
+									);
 							}}
 						/>
 					</form>
 				</SumBox>
 			</div>
-			<div
-				ref={alertBox}
-				className="col-3 mb-0 me-2 position-absolute z-1 bottom-0 end-0 d-flex flex-column"
-			></div>
+			<div className="col-3 mb-0 me-2 position-absolute z-1 bottom-0 end-0 d-flex flex-column row-gap-2 mb-3">
+				{alerts
+					.filter(
+						(_alert: ISuccessAlert, index: number) =>
+							index - alerts.length >= -3,
+					)
+					.map(
+						(
+							{ combinedName, age, amount }: ISuccessAlert,
+							index: number,
+						) => (
+							<div
+								className={`${CSS["success_alert"]} alert alert-success m-0 d-flex align-items-center column-gap-2`}
+								key={index}
+							>
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									width="16"
+									height="16"
+									fill="currentColor"
+									className="bi bi-check-circle-fill"
+									viewBox="0 0 16 16"
+									aria-label="A success icon."
+								>
+									<path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
+								</svg>
+								<p
+									className={`m-0 ${CSS["success_alert--component-paragraph"]}`}
+								>
+									<span className="fw-semibold">
+										{combinedName}
+									</span>{" "}
+									({age}) has just bought{" "}
+									<span className="fw-semibold">
+										{amount}
+									</span>{" "}
+									Pomodoro{amount !== 1 ? "s" : ""}!
+								</p>
+								<button
+									className="button btn-close"
+									aria-label="Close"
+									onClick={(): void =>
+										modifyAlertList(
+											(alerts: ISuccessAlert[]) =>
+												alerts.toSpliced(index, 1),
+										)
+									}
+								/>
+							</div>
+						),
+					)}
+			</div>
 		</ContentDock>
 	);
 }

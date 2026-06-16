@@ -13,7 +13,7 @@ export default function SectionHeading(
 
 	return (
 		<h1
-			className={`m-0 p-0 text-danger ${CSS.heading} ${className ?? ""}`.trim()}
+			className={`m-0 text-danger ${CSS.heading} ${className ?? ""}`.trim()}
 		>
 			{children}
 		</h1>

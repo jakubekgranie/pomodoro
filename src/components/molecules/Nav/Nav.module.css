@@ -1,6 +1,8 @@
-.logo{
-    height: 2rem;
+@import url("../../atoms/SectionHeading/SectionHeading.module.css");
+
+.logo {
+	height: 2rem;
 }
-.button--kind-nav:hover{
-    color: var(--bs-danger-bg-subtle);
+.button--kind-nav:hover {
+	color: var(--bs-danger-bg-subtle);
 }

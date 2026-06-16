@@ -1,0 +1,25 @@
+.text_descriptor {
+	color: var(--bs-danger-bg-subtle);
+}
+
+.image_background {
+	height: 8rem;
+	background: url("../../../assets/Il_pomodoro.jpg") center center / cover;
+}
+
+
+.success_alert {
+    @keyframes opacity_flow {
+        from{
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+    animation: opacity_flow 0.05s linear forwards;
+
+	&--component-paragraph {
+		white-space: pre-wrap;
+	}
+}
