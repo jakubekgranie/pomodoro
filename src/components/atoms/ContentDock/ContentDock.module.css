@@ -1,0 +1,3 @@
+.dock::-webkit-scrollbar {
+    display: none;
+}

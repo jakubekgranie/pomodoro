@@ -238,20 +238,23 @@ export default function Foreword({
 		inputValidityTable.push(validity);
 	});
 
+	const sharedColumnStyling: string = "col-11 col-sm-8";
 	return (
 		<ContentDock
 			sectionId={2}
 			changeCurrentSection={changeCurrentSection}
-			className="row align-items-center flex-column row-gap-5 position-relative"
+			className="row flex-nowrap overflow-y-scroll justify-content-start align-items-center flex-column row-gap-4 row-gap-sm-5 position-relative"
 		>
-			<div className="w-fit">
+			<div className="w-fit text-start text-sm-center g-0">
 				<SectionHeading>Get Your Pomodoro</SectionHeading>
-				<div className="container-fluid px-0 bg-danger rounded-pill pt-1 mt-1" />
+				<div className="container-fluid g-0 bg-danger rounded-pill pt-1 mt-1" />
 			</div>
-			<div className="container-fluid row d-flex column-gap-5 justify-content-center align-items-center">
-				<div className="card col-3 px-0 border-danger border-2">
+			<div className="row container-fluid g-0 d-flex flex-column row-gap-4 justify-content-center align-items-center flex-md-row row-gap-lg-0 column-gap-md-3 column-gap-lg-5">
+				<div
+					className={`card ${sharedColumnStyling} col-md-4 g-0 border-danger border-2`}
+				>
 					<div className={`card-img-top ${CSS.image_background}`} />
-					<div className="card-body bg-dark-subtle py-4">
+					<div className="card-body bg-dark-subtle py-3 py-md-4">
 						<h5 className="card-title">PomoClock®</h5>
 						<p className="card-text">
 							Our official time tracking device, tuned to
@@ -261,8 +264,8 @@ export default function Foreword({
 				</div>
 				<SumBox
 					title="PomodoroShop®"
-					generalContainerClasses="col-3"
-					childrenContainerClasses="p-4"
+					generalContainerClasses={`${sharedColumnStyling} col-md-5 col-lg-5`}
+					childrenContainerClasses="p-4 flex-column flex-md-row"
 				>
 					<form className="container-fluid d-flex flex-column row-gap-2 px-0">
 						{[...inputs.text].map(
@@ -316,7 +319,7 @@ export default function Foreword({
 						<input
 							readOnly={true}
 							value={`Buy ${amount} PomoClock${amount !== 1 ? "s" : ""} ($${amount * 5})`}
-							className={`mt-3 btn btn-danger ${textStandard}`}
+							className={`mt-3 btn btn-danger text-truncate ${textStandard}`}
 							disabled={inputValidityTable.includes(false)}
 							onClick={(): void => {
 								const parsedName: string = name.trim(),
@@ -337,7 +340,7 @@ export default function Foreword({
 					</form>
 				</SumBox>
 			</div>
-			<div className="col-3 mb-0 me-2 position-absolute z-1 bottom-0 end-0 d-flex flex-column row-gap-2 mb-3">
+			<div className="col-8 col-lg-3 mb-0 me-2 position-fixed z-1 bottom-0 end-0 d-flex flex-column row-gap-2 mb-3">
 				{alerts
 					.filter(
 						(_alert: ISuccessAlert, index: number) =>
@@ -349,7 +352,7 @@ export default function Foreword({
 							index: number,
 						) => (
 							<div
-								className={`${CSS["success_alert"]} alert alert-success m-0 d-flex align-items-center column-gap-2`}
+								className={`${CSS["success_alert"]} alert alert-success m-0 d-flex align-items-center column-gap-3`}
 								key={index}
 							>
 								<svg

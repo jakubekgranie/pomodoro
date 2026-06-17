@@ -11,14 +11,13 @@ export default function Synopsis(props: IRoutedContent): ReactElement {
 		<ContentDock
 			sectionId={0}
 			changeCurrentSection={props.changeCurrentSection}
-			className="row align-items-center column-gap-3"
+			className="flex-column align-items-start overflow-y-scroll row-gap-4 justify-content-sm-center align-items-lg-center row-gap-lg-5"
 		>
-			<SectionHeading className="w-fit">
-				The Pomodoro Technique |
+			<SectionHeading className="w-fit d-flex flex-row">
+				The Pomodoro Technique
 			</SectionHeading>
 			<SumBox
 				title="What is Pomodoro?"
-				generalContainerClasses="col-3"
 				childrenContainerClasses="flex-column px-4 pt-3 py-4 gap-3"
 			>
 				<p>

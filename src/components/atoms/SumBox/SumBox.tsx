@@ -8,14 +8,11 @@ interface IProps {
 	childrenContainerClasses?: string;
 }
 export default function SumBox(
-	props: PropsWithChildren<IProps>,
+	{ children, title, generalContainerClasses, childrenContainerClasses }: PropsWithChildren<IProps>,
 ): ReactElement<HTMLDivElement> {
-	const { children, generalContainerClasses, childrenContainerClasses } =
-		props;
-
 	return (
 		<section
-			className={`border border-2 border-danger rounded-2 px-0 bg-dark-subtle ${generalContainerClasses ?? ""}`.trim()}
+			className={`${CSS["height--content-fit"]} border border-2 border-danger rounded-2 px-0 bg-dark-subtle ${generalContainerClasses ?? ""}`.trim()}
 		>
 			<div
 				className={`bg-danger px-3 py-2 me-5 ${CSS["container--of-title"]}`}
@@ -23,11 +20,11 @@ export default function SumBox(
 				<h2
 					className={`fs-6 m-0 text-danger-subtle ${CSS.title}`}
 				>
-					{props.title}
+					{title}
 				</h2>
 			</div>
 			<div
-				className={`d-flex ${childrenContainerClasses ?? ""} ${CSS["container--of-children"]}`}
+				className={`d-flex ${CSS["container--of-children"]} ${childrenContainerClasses ?? ""}`.trim()}
 			>
 				{children}
 			</div>
